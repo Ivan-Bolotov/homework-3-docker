@@ -1,0 +1,36 @@
+services:
+  app:
+    build: .
+    image: "${APP_IMAGE:-homework-3-docker-app:local}"
+    environment:
+      GREETING: "${GREETING:-Counter 67}"
+      STORAGE: redis
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "127.0.0.1:${APP_PORT:-8067}:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    read_only: true
+    dns_opt: ["timeout:1", "attempts:1"]
+    mem_limit: 256m
+    cpus: 1.0
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2).close()"]
+      interval: 6s
+      timeout: 3s
+      retries: 7
+
+  redis:
+    image: redis:8.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+      interval: 6s
+      timeout: 3s
+      retries: 7
+
+volumes:
+  redis_data:

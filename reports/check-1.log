@@ -1,0 +1,229 @@
+WARNING: daemon is not using the default seccomp profile
+Docker Compose version v2.24.5-desktop.1
+
+=== сборка и проверка конфигураций ===
+Тестовый проект: hw3-check-1795357404-3651-16180
+#0 building with "default" instance using docker driver
+
+#1 [app internal] load build definition from Dockerfile
+#1 transferring dockerfile: 260B 0.0s done
+#1 DONE 0.1s
+
+#2 [app internal] load metadata for docker.io/library/python:3.14-slim
+#2 DONE 0.6s
+
+#3 [app internal] load .dockerignore
+#3 transferring context: 94B 0.0s done
+#3 DONE 0.1s
+
+#4 [app 1/5] FROM docker.io/library/python:3.14-slim@sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f
+#4 DONE 0.0s
+
+#5 [app internal] load build context
+#5 transferring context: 94B 0.1s done
+#5 DONE 0.1s
+
+#6 [app 2/5] WORKDIR /app
+#6 CACHED
+
+#7 [app 3/5] COPY app/requirements.txt .
+#7 CACHED
+
+#8 [app 4/5] RUN pip install --no-cache-dir -r requirements.txt     && mkdir -p /data     && chown 67:67 /data
+#8 CACHED
+
+#9 [app 5/5] COPY app/app.py .
+#9 CACHED
+
+#10 [app] exporting to image
+#10 exporting layers done
+#10 writing image sha256:47a0ecee77d214f1a6caafb08b6d2b2b7b5464a365f340ac47673477a66e33ab 0.0s done
+#10 naming to docker.io/library/hw3-check-1795357404-3651-16180-app:check 0.0s done
+#10 DONE 0.0s
+
+=== 4 балла: один контейнер, приветствие, счётчик и логи ===
+4e3424d4e66f9b36b82fbd0cb80844b273e539211e4a8e536a52e0b96479d5a4
+Адрес приложения: http://127.0.0.1:62265
+GET / -> HTTP 200 {"greeting": "Counter 67", "count": 0, "hostname": "4e3424d4e66f", "storage": "sqlite"}
+OK: count=0, storage=sqlite
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 1, "hostname": "4e3424d4e66f", "storage": "sqlite"}
+OK: count=1, storage=sqlite
+2026-11-22 14:23:46,211 listening port=8000 storage=sqlite
+2026-11-22 14:23:46,346 http 172.17.0.1 "GET /readyz HTTP/1.1" 200 -
+2026-11-22 14:23:46,411 http 172.17.0.1 "GET / HTTP/1.1" 200 -
+2026-11-22 14:23:47,340 http 172.17.0.1 "POST /increment HTTP/1.1" 200 -
+hw3-check-1795357404-3651-16180-single
+
+=== 6 баллов: SQLite в именованном volume ===
+ Network hw3-check-1795357404-3651-16180-sqlite_default  Creating
+ Network hw3-check-1795357404-3651-16180-sqlite_default  Created
+ Volume "hw3-check-1795357404-3651-16180-sqlite_sqlite_data"  Creating
+ Volume "hw3-check-1795357404-3651-16180-sqlite_sqlite_data"  Created
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Creating
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Created
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Starting
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Started
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Waiting
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Healthy
+Адрес приложения: http://127.0.0.1:32778
+GET / -> HTTP 200 {"greeting": "Counter 67", "count": 0, "hostname": "14094fccbf21", "storage": "sqlite"}
+OK: count=0, storage=sqlite
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 1, "hostname": "14094fccbf21", "storage": "sqlite"}
+OK: count=1, storage=sqlite
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Stopping
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Stopped
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Removing
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Removed
+ Network hw3-check-1795357404-3651-16180-sqlite_default  Removing
+ Network hw3-check-1795357404-3651-16180-sqlite_default  Removed
+ Network hw3-check-1795357404-3651-16180-sqlite_default  Creating
+ Network hw3-check-1795357404-3651-16180-sqlite_default  Created
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Creating
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Created
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Starting
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Started
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Waiting
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Healthy
+Адрес приложения: http://127.0.0.1:32780
+GET / -> HTTP 200 {"greeting": "Counter 67", "count": 1, "hostname": "8b68ae4f7c89", "storage": "sqlite"}
+OK: count=1, storage=sqlite
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Stopping
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Stopped
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Removing
+ Container hw3-check-1795357404-3651-16180-sqlite-app-1  Removed
+ Volume hw3-check-1795357404-3651-16180-sqlite_sqlite_data  Removing
+ Volume hw3-check-1795357404-3651-16180-sqlite_sqlite_data  Removed
+ Network hw3-check-1795357404-3651-16180-sqlite_default  Removing
+ Network hw3-check-1795357404-3651-16180-sqlite_default  Removed
+
+=== 8–10 баллов: новый Compose-проект с пустым Redis ===
+ Network hw3-check-1795357404-3651-16180_default  Creating
+ Network hw3-check-1795357404-3651-16180_default  Created
+ Volume "hw3-check-1795357404-3651-16180_redis_data"  Creating
+ Volume "hw3-check-1795357404-3651-16180_redis_data"  Created
+ Container hw3-check-1795357404-3651-16180-redis-1  Creating
+ Container hw3-check-1795357404-3651-16180-redis-1  Created
+ Container hw3-check-1795357404-3651-16180-app-1  Creating
+ Container hw3-check-1795357404-3651-16180-app-1  Created
+ Container hw3-check-1795357404-3651-16180-redis-1  Starting
+ Container hw3-check-1795357404-3651-16180-redis-1  Started
+ Container hw3-check-1795357404-3651-16180-redis-1  Waiting
+ Container hw3-check-1795357404-3651-16180-redis-1  Healthy
+ Container hw3-check-1795357404-3651-16180-app-1  Starting
+ Container hw3-check-1795357404-3651-16180-app-1  Started
+ Container hw3-check-1795357404-3651-16180-app-1  Waiting
+ Container hw3-check-1795357404-3651-16180-redis-1  Waiting
+ Container hw3-check-1795357404-3651-16180-redis-1  Healthy
+ Container hw3-check-1795357404-3651-16180-app-1  Healthy
+Адрес приложения: http://127.0.0.1:32782
+GET / -> HTTP 200 {"greeting": "Counter 67", "count": 0, "hostname": "50fa5956ef26", "storage": "redis"}
+OK: count=0, storage=redis
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 1, "hostname": "50fa5956ef26", "storage": "redis"}
+OK: count=1, storage=redis
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 2, "hostname": "50fa5956ef26", "storage": "redis"}
+OK: count=2, storage=redis
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 3, "hostname": "50fa5956ef26", "storage": "redis"}
+OK: count=3, storage=redis
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 4, "hostname": "50fa5956ef26", "storage": "redis"}
+OK: count=4, storage=redis
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 5, "hostname": "50fa5956ef26", "storage": "redis"}
+OK: count=5, storage=redis
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 6, "hostname": "50fa5956ef26", "storage": "redis"}
+OK: count=6, storage=redis
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 7, "hostname": "50fa5956ef26", "storage": "redis"}
+OK: count=7, storage=redis
+
+=== ограничения процесса приложения ===
+UID=67, ReadonlyRootfs=true, Memory=268435456 bytes, NanoCpus=1000000000
+OK: попытка записи в /tmp отклонена: EROFS
+
+=== пересоздание только контейнера приложения ===
+ Container hw3-check-1795357404-3651-16180-app-1  Recreate
+ Container hw3-check-1795357404-3651-16180-app-1  Recreated
+ Container hw3-check-1795357404-3651-16180-app-1  Starting
+ Container hw3-check-1795357404-3651-16180-app-1  Started
+ Container hw3-check-1795357404-3651-16180-app-1  Waiting
+ Container hw3-check-1795357404-3651-16180-app-1  Healthy
+Адрес приложения: http://127.0.0.1:32784
+GET / -> HTTP 200 {"greeting": "Counter 67", "count": 7, "hostname": "1c56c3840fa2", "storage": "redis"}
+OK: count=7, storage=redis
+
+=== сохранность Redis после compose down и up без -v ===
+ Container hw3-check-1795357404-3651-16180-app-1  Stopping
+ Container hw3-check-1795357404-3651-16180-app-1  Stopped
+ Container hw3-check-1795357404-3651-16180-app-1  Removing
+ Container hw3-check-1795357404-3651-16180-app-1  Removed
+ Container hw3-check-1795357404-3651-16180-redis-1  Stopping
+ Container hw3-check-1795357404-3651-16180-redis-1  Stopped
+ Container hw3-check-1795357404-3651-16180-redis-1  Removing
+ Container hw3-check-1795357404-3651-16180-redis-1  Removed
+ Network hw3-check-1795357404-3651-16180_default  Removing
+ Network hw3-check-1795357404-3651-16180_default  Removed
+ Network hw3-check-1795357404-3651-16180_default  Creating
+ Network hw3-check-1795357404-3651-16180_default  Created
+ Container hw3-check-1795357404-3651-16180-redis-1  Creating
+ Container hw3-check-1795357404-3651-16180-redis-1  Created
+ Container hw3-check-1795357404-3651-16180-app-1  Creating
+ Container hw3-check-1795357404-3651-16180-app-1  Created
+ Container hw3-check-1795357404-3651-16180-redis-1  Starting
+ Container hw3-check-1795357404-3651-16180-redis-1  Started
+ Container hw3-check-1795357404-3651-16180-redis-1  Waiting
+ Container hw3-check-1795357404-3651-16180-redis-1  Healthy
+ Container hw3-check-1795357404-3651-16180-app-1  Starting
+ Container hw3-check-1795357404-3651-16180-app-1  Started
+ Container hw3-check-1795357404-3651-16180-redis-1  Waiting
+ Container hw3-check-1795357404-3651-16180-app-1  Waiting
+ Container hw3-check-1795357404-3651-16180-redis-1  Healthy
+ Container hw3-check-1795357404-3651-16180-app-1  Healthy
+Адрес приложения: http://127.0.0.1:32785
+GET / -> HTTP 200 {"greeting": "Counter 67", "count": 7, "hostname": "1415c1ec76ab", "storage": "redis"}
+OK: count=7, storage=redis
+
+=== остановка Redis: HTTP 200 для healthz и 503 для readyz и increment ===
+ Container hw3-check-1795357404-3651-16180-redis-1  Stopping
+ Container hw3-check-1795357404-3651-16180-redis-1  Stopped
+GET /healthz -> HTTP 200 {"status": "alive"}
+GET /readyz -> HTTP 503 {"error": "storage_unavailable"}
+POST /increment -> HTTP 503 {"error": "storage_unavailable"}
+
+=== восстановление Redis без перезапуска приложения ===
+ Container hw3-check-1795357404-3651-16180-redis-1  Starting
+ Container hw3-check-1795357404-3651-16180-redis-1  Started
+GET / -> HTTP 200 {"greeting": "Counter 67", "count": 7, "hostname": "1415c1ec76ab", "storage": "redis"}
+OK: count=7, storage=redis
+POST /increment -> HTTP 200 {"greeting": "Counter 67", "count": 8, "hostname": "1415c1ec76ab", "storage": "redis"}
+OK: count=8, storage=redis
+
+=== согласованная резервная копия всего каталога Redis ===
+ Container hw3-check-1795357404-3651-16180-app-1  Stopping
+ Container hw3-check-1795357404-3651-16180-app-1  Stopped
+ Container hw3-check-1795357404-3651-16180-redis-1  Stopping
+ Container hw3-check-1795357404-3651-16180-redis-1  Stopped
+Содержимое резервной копии:
+drwxr-xr-x redis/redis         0 2026-11-22 14:26:06 ./
+drwx------ redis/redis         0 2026-11-22 14:26:07 ./appendonlydir/
+-rw------- redis/redis       422 2026-11-22 14:25:54 ./appendonlydir/appendonly.aof.1.incr.aof
+-rw------- redis/redis       114 2026-11-22 14:26:07 ./appendonlydir/appendonly.aof.manifest
+-rw------- redis/redis        89 2026-11-22 14:24:41 ./appendonlydir/appendonly.aof.1.base.rdb
+-rw------- redis/redis       115 2026-11-22 14:26:06 ./dump.rdb
+
+=== удаление исходного тестового проекта вместе с volumes ===
+ Container hw3-check-1795357404-3651-16180-app-1  Stopping
+ Container hw3-check-1795357404-3651-16180-app-1  Stopped
+ Container hw3-check-1795357404-3651-16180-app-1  Removing
+ Container hw3-check-1795357404-3651-16180-app-1  Removed
+ Container hw3-check-1795357404-3651-16180-redis-1  Stopping
+ Container hw3-check-1795357404-3651-16180-redis-1  Stopped
+ Container hw3-check-1795357404-3651-16180-redis-1  Removing
+ Container hw3-check-1795357404-3651-16180-redis-1  Removed
+ Volume hw3-check-1795357404-3651-16180_redis_data  Removing
+ Volume hw3-check-1795357404-3651-16180_redis_data  Removed
+ Network hw3-check-1795357404-3651-16180_default  Removing
+ Network hw3-check-1795357404-3651-16180_default  Removed
+ Volume hw3-check-1795357404-3651-16180-sqlite_sqlite_data  Removing
+ Volume hw3-check-1795357404-3651-16180-sqlite_sqlite_data  Removed
+ Volume hw3-check-1795357404-3651-16180_redis_data  Removing
+ Volume hw3-check-1795357404-3651-16180_redis_data  Removed
+
+PASS: все проверки пройдены, тестовые ресурсы удалены.
+Резервная копия: /mnt/c/ipr/homework-3-docker/artifacts/hw3-check-1795357404-3651-16180-redis.tar
